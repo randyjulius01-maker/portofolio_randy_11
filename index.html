@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio — Julius Randyanata (UAS Bahasa Pemrograman)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #F7F5F0;
+            --bg-surface: #FFFFFF;
+            --bg-soft: #EFECE5;
+            --text-dark: #18201D;
+            --text-body: #424C47;
+            --text-muted: #6C7670;
+            --accent: #1F4E46;
+            --accent-hover: #163B35;
+            --ochre: #B45309;
+            --accent-soft: #E3EFEA;
+            --ochre-soft: #FEF3C7;
+            --border: #E0DBD1;
+            --code-bg: #161D1A;
+            --code-fg: #E6EFEA;
+            --radius: 16px;
+            --shadow-sm: 0 4px 18px rgba(24, 32, 29, 0.05);
+            --shadow-md: 0 16px 36px rgba(24, 32, 29, 0.10);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        html, body { max-width: 100%; overflow-x: clip; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background:
+                radial-gradient(900px 420px at 8% -6%, rgba(31, 78, 70, 0.08), transparent 60%),
+                radial-gradient(760px 380px at 96% 0%, rgba(180, 83, 9, 0.07), transparent 55%),
+                var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.68;
+        }
+        body.splash-locked { overflow: hidden; }
+
+        .splash-screen {
+            position: fixed; inset: 0; z-index: 80; overflow: hidden;
+            display: flex; align-items: center; justify-content: center; padding: 24px;
+            background: #0d1412;
+            color: #F7F5F0; transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+        .splash-screen::before {
+            content: "";
+            position: absolute; inset: -120px;
+            background-image:
+                linear-gradient(125deg, transparent 38%, rgba(107, 181, 163, 0.22) 49%, rgba(217, 119, 6, 0.18) 51%, transparent 62%),
+                repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 44px),
+                repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 44px);
+            background-size: 220% 220%, 44px 44px, 44px 44px;
+            animation: splashGridSweep 9s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .splash-screen::after {
+            content: "";
+            position: absolute; inset: 0;
+            background: radial-gradient(circle at 50% 50%, transparent 28%, rgba(10, 15, 13, 0.78) 100%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .splash-screen.done { opacity: 0; visibility: hidden; pointer-events: none; }
+        .splash-card {
+            position: relative; z-index: 1;
+            width: 100%; max-width: 620px;
+            background: rgba(20, 28, 24, 0.88);
+            border: 1px solid rgba(167, 215, 201, 0.22);
+            border-top: 4px solid #6BB5A3;
+            border-radius: 22px; padding: 40px 32px; text-align: center;
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(10px);
+        }
+        @keyframes splashGridSweep {
+            0%   { background-position: 0% 0%, 0px 0px, 0px 0px; }
+            100% { background-position: 100% 100%, 44px 88px, 44px 0px; }
+        }
+
+        .splash-icons { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+        .splash-icon {
+            position: absolute;
+            width: var(--sz, 44px); height: var(--sz, 44px);
+            color: rgba(167, 215, 201, 0.26);
+            stroke: currentColor; fill: none; stroke-width: 1.75;
+            stroke-linecap: round; stroke-linejoin: round;
+            filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.25));
+            animation: splashIconFloat var(--dur, 11s) ease-in-out var(--delay, 0s) infinite alternate;
+        }
+        .splash-icon.amber { color: rgba(245, 158, 11, 0.28); }
+        @keyframes splashIconFloat {
+            0%   { transform: translate3d(0, 0, 0) rotate(var(--rot, -6deg)) scale(0.96); }
+            50%  { transform: translate3d(var(--dx, 14px), var(--dy, -16px), 0) rotate(calc(var(--rot, -6deg) + 8deg)) scale(1.05); }
+            100% { transform: translate3d(calc(var(--dx, 14px) * -0.5), calc(var(--dy, -16px) * -0.6), 0) rotate(calc(var(--rot, -6deg) - 5deg)) scale(1); }
+        }
+        @media (max-width: 900px) { .splash-icons { display: none; } }
+        @media (prefers-reduced-motion: reduce) {
+            .splash-screen::before, .splash-icon, .empty-mascot svg { animation: none; }
+        }
+
+        .splash-pill {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em;
+            text-transform: uppercase; color: #A7D7C9; background: rgba(31, 78, 70, 0.45);
+            border: 1px solid rgba(167, 215, 201, 0.28); padding: 5px 12px; border-radius: 999px; margin-bottom: 16px;
+        }
+        .splash-title { font-family: 'Fraunces', Georgia, serif; font-size: 2.25rem; font-weight: 700; line-height: 1.12; margin-bottom: 12px; }
+        .splash-sub { font-size: 0.95rem; color: #D5DDD8; margin-bottom: 26px; }
+        .splash-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+        .btn-ghost-dark { background: rgba(255, 255, 255, 0.06); color: #F7F5F0; border-color: rgba(255, 255, 255, 0.18); }
+        .btn-ghost-dark:hover { background: rgba(255, 255, 255, 0.14); }
+
+        .btn-ico, .filter-ico {
+            width: 14px; height: 14px; stroke: currentColor; fill: none;
+            stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0;
+        }
+
+        .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; min-width: 0; }
+        .hidden-view { display: none !important; }
+
+        .navbar {
+            position: sticky; top: 0; z-index: 30;
+            background: rgba(247, 245, 240, 0.94); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-inner { min-height: 72px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; }
+        .brand {
+            font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 1.32rem;
+            color: var(--text-dark); cursor: pointer; user-select: none; white-space: nowrap;
+            display: inline-flex; align-items: center; gap: 9px; text-decoration: none;
+        }
+        .brand::before { content: ""; width: 10px; height: 10px; border-radius: 999px; background: var(--ochre); box-shadow: 0 0 0 3px var(--ochre-soft); }
+        .nav-menu { display: none; align-items: center; gap: 4px; }
+        .nav-menu > a, .nav-drop-btn {
+            font-family: inherit; font-size: 0.88rem; font-weight: 600; color: var(--text-body);
+            cursor: pointer; padding: 8px 14px; border-radius: 999px; border: 1px solid transparent;
+            background: transparent; transition: all 0.15s ease; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; text-decoration: none;
+        }
+        .nav-menu > a:hover, .nav-drop-btn:hover { color: var(--accent); background: var(--accent-soft); }
+        .nav-menu > a.active-link, .nav-drop-btn.active-link { color: #FFFFFF; background: var(--accent); }
+        @media (min-width: 860px) { .nav-menu { display: flex; } }
+
+        .nav-dropdown { position: relative; }
+        .nav-dropdown-menu {
+            position: absolute; top: calc(100% + 8px); left: 0; min-width: 312px;
+            background: var(--bg-surface); border: 1px solid var(--border); border-radius: 16px;
+            padding: 6px; box-shadow: var(--shadow-md); display: none; z-index: 45;
+        }
+        .nav-dropdown.open .nav-dropdown-menu { display: block; }
+        .nav-dropdown-item {
+            width: 100%; text-align: left; font-family: inherit; font-size: 0.85rem; font-weight: 700;
+            color: var(--text-dark); background: transparent; border: none; border-radius: 11px;
+            padding: 10px 12px; cursor: pointer;
+            display: grid; grid-template-columns: 34px 1fr; column-gap: 10px; align-items: center;
+        }
+        .nav-dropdown-item:hover { background: var(--accent-soft); color: var(--accent); }
+        .nav-item-icon {
+            width: 34px; height: 34px; border-radius: 10px;
+            display: inline-flex; align-items: center; justify-content: center;
+            background: var(--accent-soft); color: var(--accent);
+            border: 1px solid rgba(31, 78, 70, 0.16); flex-shrink: 0;
+        }
+        .nav-item-icon.amber {
+            background: var(--ochre-soft); color: var(--ochre);
+            border-color: rgba(180, 83, 9, 0.22);
+        }
+        .nav-item-icon svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .nav-dropdown-item .nav-item-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+        .nav-dropdown-item span.sub { font-size: 0.73rem; font-weight: 500; color: var(--text-muted); }
+
+        .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+        .mobile-menu-btn {
+            display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px;
+            border-radius: 999px; border: 1px solid var(--border); background: var(--bg-surface); color: var(--text-dark); cursor: pointer;
+        }
+        @media (min-width: 860px) { .mobile-menu-btn { display: none; } }
+
+        .mobile-drawer { display: none; background: var(--bg-surface); border-bottom: 1px solid var(--border); padding: 12px 24px 16px; }
+        .mobile-drawer.open { display: block; }
+        @media (min-width: 860px) { .mobile-drawer { display: none !important; } }
+        .mobile-drawer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+        .mobile-drawer-btn {
+            font-family: inherit; font-size: 0.84rem; font-weight: 600; text-align: left;
+            padding: 9px 11px; border-radius: 11px; border: 1px solid var(--border); background: var(--bg-soft); color: var(--text-dark); cursor: pointer;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .mobile-drawer-btn .nav-item-icon { width: 26px; height: 26px; border-radius: 8px; }
+        .mobile-drawer-btn .nav-item-icon svg { width: 14px; height: 14px; }
+
+        .owner-banner { display: none; background: var(--ochre-soft); border-bottom: 1px solid #F59E0B; padding: 9px 0; font-size: 0.8rem; color: #78350F; }
+        body.owner-mode .owner-banner { display: block; }
+        .owner-banner-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+        .storage-badge {
+            display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+            background: rgba(255, 255, 255, 0.75); border: 1px solid rgba(180, 83, 9, 0.35);
+            padding: 2px 8px; border-radius: 999px; margin-left: 6px;
+        }
+
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+            font-family: inherit; font-size: 0.85rem; font-weight: 700; padding: 10px 19px;
+            border-radius: 999px; border: 1px solid transparent; cursor: pointer; text-decoration: none; transition: all 0.16s ease; white-space: nowrap;
+        }
+        .btn-sm { font-size: 0.78rem; padding: 6px 13px; }
+        .btn-accent { background: var(--accent); color: #FFFFFF; }
+        .btn-accent:hover { background: var(--accent-hover); transform: translateY(-1px); }
+        .btn-outline { background: var(--bg-surface); color: var(--text-dark); border-color: var(--border); }
+        .btn-outline:hover { background: var(--bg-soft); border-color: #C9C2B6; }
+
+        .page-view { padding: 40px 0 76px; min-height: calc(100vh - 140px); }
+        .hero-card {
+            background: var(--bg-surface); border: 1px solid var(--border); border-radius: 22px;
+            padding: 38px 34px; box-shadow: var(--shadow-sm); position: relative; overflow: hidden;
+        }
+        .hero-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--accent), var(--ochre)); }
+        .hero-grid { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center; }
+        @media (min-width: 820px) { .hero-grid { grid-template-columns: 1.35fr 0.65fr; } }
+        .section-tag {
+            display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.08em; color: var(--accent); background: var(--accent-soft); padding: 4px 11px; border-radius: 999px; margin-bottom: 12px;
+        }
+        .page-heading { font-family: 'Fraunces', Georgia, serif; font-size: 2rem; font-weight: 700; line-height: 1.15; margin-bottom: 8px; display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        @media (min-width: 640px) { .page-heading { font-size: 2.35rem; } }
+        .hero-role { font-size: 1rem; font-weight: 600; color: var(--text-body); margin-bottom: 12px; }
+        .hero-role span { color: var(--text-dark); border-bottom: 2px solid var(--ochre); }
+        .hero-desc { font-size: 0.96rem; color: var(--text-body); max-width: 630px; margin-bottom: 24px; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+        .guide-strip { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 20px; }
+        @media (min-width: 820px) { .guide-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+        .guide-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; }
+        .guide-num { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; color: var(--ochre); text-transform: uppercase; margin-bottom: 4px; }
+        .guide-title { font-size: 0.98rem; font-weight: 700; margin-bottom: 4px; }
+        .guide-copy { font-size: 0.85rem; color: var(--text-body); }
+
+        .kpi-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+        @media (min-width: 820px) { .kpi-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+        .kpi-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow-sm); }
+        .kpi-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+        .kpi-ico {
+            width: 28px; height: 28px; border-radius: 9px;
+            display: inline-flex; align-items: center; justify-content: center;
+            background: var(--accent-soft); color: var(--accent);
+        }
+        .kpi-ico.amber { background: var(--ochre-soft); color: var(--ochre); }
+        .kpi-ico svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .kpi-val { font-family: 'Fraunces', Georgia, serif; font-size: 1.55rem; font-weight: 700; color: var(--accent); line-height: 1.15; }
+        .kpi-lbl { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; font-weight: 600; }
+
+        .photo-frame { display: flex; justify-content: center; align-items: center; }
+        .photo-circle-bg {
+            width: 212px; height: 212px; border-radius: 999px; background: var(--bg-soft);
+            border: 5px solid var(--accent-soft); box-shadow: 0 12px 28px rgba(31, 78, 70, 0.12);
+            display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative;
+        }
+        .avatar-fallback { font-family: 'Fraunces', Georgia, serif; font-size: 2.4rem; font-weight: 700; color: var(--accent); user-select: none; }
+        .avatar-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+
+        .page-top-bar {
+            display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+            gap: 14px 20px; padding-bottom: 18px; margin-bottom: 20px; border-bottom: 1px solid var(--border);
+        }
+        .page-top-bar > div:first-child { flex: 1 1 320px; min-width: 0; }
+        .page-sub { font-size: 0.94rem; color: var(--text-body); margin-top: 6px; max-width: 720px; }
+
+        .toolbar-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+        .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+        .filter-btn {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-family: inherit; font-size: 0.8rem; font-weight: 700;
+            padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
+            background: var(--bg-surface); color: var(--text-body); cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+        .filter-btn.active { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+        .search-input {
+            flex: 1 1 220px; max-width: 280px; font-family: inherit; font-size: 0.84rem;
+            padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
+            background: var(--bg-surface); color: var(--text-dark);
+        }
+        @media (max-width: 640px) { .search-input { max-width: none; } }
+        .search-input:focus { outline: none; border-color: var(--accent); }
+
+        .grid-3 { display: grid; grid-template-columns: 1fr; gap: 20px; width: 100%; align-items: stretch; }
+        @media (min-width: 640px) { .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (min-width: 920px) { .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+        .card {
+            min-width: 0; background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 20px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+            transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+        }
+        .card.clickable { cursor: pointer; }
+        .card.clickable:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: var(--shadow-md); }
+        .card-thumbs { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 12px; }
+        .card-thumbs.two-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .thumb-wrap { position: relative; border-radius: 11px; overflow: hidden; border: 1px solid var(--border); background: var(--bg-soft); height: 164px; }
+        .card-thumb { width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in; }
+        .thumb-missing {
+            display: none; position: absolute; inset: 0; padding: 12px;
+            align-items: center; justify-content: center; text-align: center;
+            font-size: 0.76rem; font-weight: 600; color: var(--text-muted); background: var(--bg-soft);
+        }
+        .thumb-wrap.broken .card-thumb { display: none; }
+        .thumb-wrap.broken .thumb-missing { display: flex; }
+
+        .empty-box { grid-column: 1 / -1; background: var(--bg-surface); border: 1px dashed var(--border); border-radius: var(--radius); padding: 34px 24px; text-align: center; color: var(--text-muted); font-size: 0.9rem; }
+        .empty-mascot {
+            width: 68px; height: 68px; margin: 0 auto 12px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 20px; background: var(--accent-soft);
+            border: 1px solid rgba(31, 78, 70, 0.16); color: var(--accent);
+        }
+        .empty-mascot.amber {
+            background: var(--ochre-soft); color: var(--ochre);
+            border-color: rgba(180, 83, 9, 0.22);
+        }
+        .empty-mascot svg {
+            width: 44px; height: 44px; stroke: currentColor; fill: none;
+            stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
+            animation: mascotBob 3.2s ease-in-out infinite;
+        }
+        @keyframes mascotBob {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50%      { transform: translateY(-4px) rotate(2deg); }
+        }
+
+        .pill { display: inline-block; font-size: 0.72rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
+        .foto-badge { display: inline-block; font-size: 0.7rem; font-weight: 700; color: var(--ochre); background: var(--ochre-soft); padding: 3px 9px; border-radius: 999px; margin-bottom: 10px; margin-left: 6px; }
+        .card-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; overflow-wrap: anywhere; }
+        .card-text { font-size: 0.87rem; color: var(--text-body); overflow-wrap: anywhere; }
+        .code-bar { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; background: var(--code-bg); color: var(--code-fg); padding: 10px 12px; border-radius: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .card-link-row { margin-top: 8px; }
+
+        .panel { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow-sm); }
+        .profile-banner {
+            background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 28px; display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center; margin-bottom: 24px;
+        }
+        @media (min-width: 760px) { .profile-banner { grid-template-columns: 170px 1fr; } }
+        .profile-avatar {
+            width: 145px; height: 145px; border-radius: 999px; background: var(--bg-soft);
+            border: 4px solid var(--accent-soft); display: flex; align-items: center; justify-content: center; overflow: hidden; margin: 0 auto; position: relative;
+        }
+        .profile-table {
+            width: 100%; border-collapse: collapse; background: var(--bg-surface); border: 1px solid var(--border);
+            border-radius: var(--radius); overflow: hidden; font-size: 0.9rem; margin-bottom: 22px;
+        }
+        .profile-table th, .profile-table td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+        .profile-table tr:last-child th, .profile-table tr:last-child td { border-bottom: none; }
+        .profile-table th { width: 230px; background: var(--bg-soft); font-weight: 700; }
+        .profile-table td { color: var(--text-body); }
+        .eval-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
+        .eval-grade-box {
+            display: inline-flex; align-items: center; justify-content: center; min-width: 82px; height: 82px;
+            padding: 0 20px; border-radius: 18px; background: var(--accent); color: #FFFFFF;
+            font-family: 'Fraunces', Georgia, serif; font-size: 1.9rem; font-weight: 700;
+        }
+        .contact-list { list-style: none; font-size: 0.93rem; color: var(--text-body); }
+        .contact-list li + li { margin-top: 10px; }
+
+        footer { background: var(--bg-surface); border-top: 1px solid var(--border); padding: 22px 0; font-size: 0.82rem; color: var(--text-muted); }
+        .footer-flex { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+        .modal-bg { position: fixed; inset: 0; z-index: 50; background: rgba(24, 32, 29, 0.55); display: none; align-items: center; justify-content: center; padding: 16px; }
+        .modal-bg.open { display: flex; }
+        .modal-box { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius); width: 100%; max-width: 620px; max-height: 88vh; overflow-y: auto; padding: 24px; }
+        .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--border); }
+        .modal-x { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-soft); color: var(--text-dark); cursor: pointer; }
+        .modal-imgs { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 14px; }
+        .modal-imgs.two-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .modal-img { display: none; width: 100%; max-height: 240px; object-fit: contain; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-soft); }
+        .modal-img.show { display: block; cursor: zoom-in; }
+        pre.modal-pre { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; background: var(--code-bg); color: var(--code-fg); padding: 14px; border-radius: 10px; overflow-x: auto; margin: 14px 0; line-height: 1.55; white-space: pre-wrap; }
+        .field { margin-bottom: 14px; }
+        .field label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; }
+        .upload-box {
+            border: 1px dashed var(--border); border-radius: 12px; padding: 12px;
+            background: var(--bg-soft); display: grid; grid-template-columns: 1fr; gap: 10px;
+        }
+        @media (min-width: 560px) { .upload-box.two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        .upload-slot { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+        .upload-slot-title { font-size: 0.76rem; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+        .upload-preview {
+            display: none; width: 100%; height: 112px; object-fit: cover;
+            border-radius: 8px; border: 1px solid var(--border); margin-top: 8px; background: var(--bg-soft);
+        }
+        .upload-preview.show { display: block; cursor: zoom-in; }
+        .input, .select, .textarea { width: 100%; font-family: inherit; font-size: 0.875rem; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-surface); color: var(--text-dark); }
+        .textarea.mono { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; }
+        .modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+        .modal-actions .btn-danger-left { margin-right: auto; color: #991B1B; }
+
+        /* Lightbox zoom + download */
+        #bpLightboxOverlay{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;background:rgba(10,15,25,.92);padding:68px 20px 56px;backdrop-filter:blur(3px)}
+        #bpLightboxOverlay.open{display:flex}
+        #bpLightboxImg{max-width:96vw;max-height:78vh;object-fit:contain;border-radius:12px;box-shadow:0 24px 64px rgba(0,0,0,.65);background:#fff;transition:transform .16s ease;cursor:zoom-in}
+        #bpLightboxImg.zoomed{transform:scale(1.7);cursor:zoom-out}
+        .bp-lb-toolbar{position:fixed;top:14px;right:16px;z-index:100000;display:flex;gap:8px;flex-wrap:wrap}
+        .bp-lb-btn{border:0;border-radius:999px;padding:10px 14px;font:600 13px/1 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+        #bpLightboxClose{background:#fff;color:#18201D}
+        #bpLightboxTab{background:rgba(255,255,255,.16);color:#fff}
+        #bpLightboxTab[aria-disabled="true"]{opacity:.45;pointer-events:none}
+        #bpLightboxDownload{background:#1F4E46;color:#fff}
+        #bpLightboxMeta{position:fixed;left:20px;bottom:14px;z-index:100000;background:rgba(20,27,24,.85);color:#E6EFEA;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 14px;font:500 12px/1.2 'Plus Jakarta Sans',system-ui,sans-serif;max-width:85vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    </style>
+</head>
+<body class="splash-locked">
+
+    <div id="splashScreen" class="splash-screen" role="dialog" aria-modal="true" aria-label="Pembuka Portofolio">
+        <div class="splash-icons" aria-hidden="true">
+            <svg class="splash-icon" style="top:10%;left:7%;--sz:52px;--rot:-12deg;--dx:16px;--dy:14px;--dur:10s;--delay:0s" viewBox="0 0 24 24">
+                <rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>
+            </svg>
+            <svg class="splash-icon amber" style="top:16%;right:9%;--sz:48px;--rot:10deg;--dx:-14px;--dy:18px;--dur:12s;--delay:-2s" viewBox="0 0 24 24">
+                <path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/>
+            </svg>
+            <svg class="splash-icon" style="top:46%;left:4%;--sz:56px;--rot:-6deg;--dx:18px;--dy:-12px;--dur:9s;--delay:-4s" viewBox="0 0 24 24">
+                <path d="M2 12h4l2-6 4 12 2-6h8"/>
+            </svg>
+            <svg class="splash-icon amber" style="bottom:14%;left:11%;--sz:46px;--rot:-14deg;--dx:12px;--dy:-18px;--dur:11s;--delay:-1s" viewBox="0 0 24 24">
+                <path d="M6 3h12l-1.5 17a2 2 0 0 1-2 1.8h-5a2 2 0 0 1-2-1.8L6 3Z"/><path d="M7 9h4M7.5 14h3"/>
+            </svg>
+            <svg class="splash-icon" style="bottom:16%;right:8%;--sz:54px;--rot:8deg;--dx:-16px;--dy:-14px;--dur:13s;--delay:-3s" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+            </svg>
+            <svg class="splash-icon" style="top:54%;right:5%;--sz:44px;--rot:12deg;--dx:-12px;--dy:14px;--dur:10.5s;--delay:-5s" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M12 15h5"/>
+            </svg>
+        </div>
+        <div class="splash-card">
+            <span class="splash-pill">
+                <svg class="btn-ico" viewBox="0 0 24 24"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg>
+                Fokus UAS • Bahasa Pemrograman
+            </span>
+            <h1 class="splash-title">Julius Randyanata</h1>
+            <p class="splash-sub">
+                Dokumentasi portofolio evaluasi akhir semester mata kuliah Bahasa Pemrograman (aplikasi/kode, MIT App Inventor, dan video praktik), dilengkapi bukti pendukung vokasi elektromedis berupa skematik, PCB, <em>enclosure</em>, serta uji alat.
+            </p>
+            <div class="splash-actions">
+                <button type="button" class="btn btn-accent" onclick="masukPortofolio('tentang')">Mulai →</button>
+                <button type="button" class="btn btn-ghost-dark" onclick="masukPortofolio('karya')">Capaian BP</button>
+                <button type="button" class="btn btn-ghost-dark" onclick="masukPortofolio('umum')">Capaian Umum</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="owner-banner">
+        <div class="container owner-banner-inner">
+            <span>
+                <strong>Mode Pemilik Aktif:</strong> Cadangan otomatis ke IndexedDB + localStorage.
+                <span class="storage-badge" id="storageBadge">LS: 0 KB • IDB: cek...</span>
+            </span>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="unduhBackupJson()">Unduh JSON</button>
+                <label class="btn btn-outline btn-sm" style="cursor:pointer;margin:0;">
+                    Impor JSON
+                    <input type="file" accept="application/json,.json" style="display:none" onchange="imporBackupJson(this.files[0]); this.value='';">
+                </label>
+                <button type="button" class="btn btn-outline btn-sm" onclick="pulihkanDariIndexedDB()">Pulihkan IDB</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="salinKodeData()">Salin Kode Data</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="resetDataLokal()">Reset Draf (Aman)</button>
+                <button type="button" class="btn btn-accent btn-sm" onclick="toggleOwnerMode(false)">Selesai Edit</button>
+            </div>
+        </div>
+    </div>
+
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a class="brand" id="brandTrigger" title="Klik 3x atau Ctrl+E untuk Mode Pemilik">Randy</a>
+            <nav class="nav-menu" aria-label="Navigasi Utama">
+                <a id="navTentang" class="active-link" onclick="bukaHalaman('tentang')">Tentang</a>
+                <div class="nav-dropdown" id="dropCapaian">
+                    <button type="button" class="nav-drop-btn" id="navCapaianBtn" onclick="toggleDropdown(event, 'dropCapaian')">
+                        Bukti Capaian ▾
+                    </button>
+                    <div class="nav-dropdown-menu">
+                        <button type="button" class="nav-dropdown-item" onclick="bukaHalaman('karya')">
+                            <span class="nav-item-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2M8 11l2-2-2-2M12 13h4"/></svg>
+                            </span>
+                            <span class="nav-item-text">
+                                Capaian Bahasa Pemrograman
+                                <span class="sub">Aplikasi &amp; Kode BP, MIT App Inventor &amp; Video Praktek</span>
+                            </span>
+                        </button>
+                        <button type="button" class="nav-dropdown-item" onclick="bukaHalaman('umum')">
+                            <span class="nav-item-icon amber" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                            </span>
+                            <span class="nav-item-text">
+                                Capaian Umum
+                                <span class="sub">Projek, Skematik, Hardware &amp; PCB &amp; Uji Alat</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+                <a id="navProfil" onclick="bukaHalaman('profil')">Profil</a>
+                <a id="navAkademik" onclick="bukaAkademik()">Akademik</a>
+                <a id="navKontak" onclick="bukaHalaman('kontak')">Kontak</a>
+            </nav>
+            <div class="nav-actions">
+                <button type="button" class="btn btn-outline btn-sm" onclick="tampilkanSplash()">
+                    <svg class="btn-ico" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    Gerbang
+                </button>
+                <button type="button" class="btn btn-accent btn-sm" onclick="bukaModalTambah('latihan')">
+                    <svg class="btn-ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                    Tambah Data
+                </button>
+                <button type="button" class="mobile-menu-btn" onclick="toggleMobileDrawer()" aria-label="Buka Menu">☰</button>
+            </div>
+        </div>
+
+        <div class="mobile-drawer" id="mobileDrawer">
+            <div class="mobile-drawer-grid">
+                <button type="button" class="mobile-drawer-btn" onclick="bukaHalaman('tentang'); toggleMobileDrawer(false);">Tentang</button>
+                <button type="button" class="mobile-drawer-btn" onclick="bukaHalaman('karya'); toggleMobileDrawer(false);">
+                    <span class="nav-item-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 11l2-2-2-2M12 13h4"/></svg></span>
+                    Capaian BP
+                </button>
+                <button type="button" class="mobile-drawer-btn" onclick="bukaHalaman('umum'); toggleMobileDrawer(false);">
+                    <span class="nav-item-icon amber" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+                    Capaian Umum
+                </button>
+                <button type="button" class="mobile-drawer-btn" onclick="bukaHalaman('profil'); toggleMobileDrawer(false);">Profil</button>
+                <button type="button" class="mobile-drawer-btn" onclick="bukaAkademik(); toggleMobileDrawer(false);">
+                    <span class="nav-item-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg></span>
+                    Akademik
+                </button>
+                <button type="button" class="mobile-drawer-btn" onclick="bukaHalaman('kontak'); toggleMobileDrawer(false);">Kontak</button>
+            </div>
+        </div>
+    </header>
+
+    <section id="viewTentang" class="page-view">
+        <div class="container">
+            <div class="hero-card">
+                <div class="hero-grid">
+                    <div>
+                        <p class="section-tag">Fokus UAS • Bahasa Pemrograman</p>
+                        <h1 class="page-heading">Julius Randyanata</h1>
+                        <p class="hero-role">Teknologi Elektromedis (D3 Vokasi USD) • <span>NIM 261313016</span></p>
+                        <p class="hero-desc">
+                            Dokumentasi portofolio evaluasi akhir semester mata kuliah Bahasa Pemrograman (aplikasi/kode, MIT App Inventor, dan video praktik), dilengkapi bukti pendukung vokasi elektromedis berupa skematik, PCB, <em>enclosure</em>, serta uji alat.
+                        </p>
+                        <div class="hero-actions">
+                            <button type="button" class="btn btn-accent" onclick="bukaHalaman('karya')">Jelajahi Capaian BP</button>
+                            <button type="button" class="btn btn-outline" onclick="bukaHalaman('umum')">Lihat Capaian Umum</button>
+                            <button type="button" class="btn btn-outline" onclick="bukaAkademik()">Rekap Akademik</button>
+                        </div>
+                    </div>
+                    <div class="photo-frame">
+                        <div class="photo-circle-bg">
+                            <span class="avatar-fallback">JR</span>
+                            <img src="images/profile.jpg" alt="Foto Profil Julius Randyanata" class="avatar-img" onerror="this.style.display='none'">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="guide-strip">
+                <div class="guide-card">
+                    <div class="guide-num">Bagian 01 • Utama</div>
+                    <div class="guide-title">Capaian Bahasa Pemrograman</div>
+                    <p class="guide-copy">Semua dokumentasi matkul BP, MIT App Inventor, &amp; video praktek dalam satu tampilan rata.</p>
+                </div>
+                <div class="guide-card">
+                    <div class="guide-num">Bagian 02 • Projek &amp; Fisik</div>
+                    <div class="guide-title">Capaian Umum</div>
+                    <p class="guide-copy">Projek, skematik, PCB, <em>enclosure</em> wadah 800 mL, dan uji alat dengan filter rapi.</p>
+                </div>
+                <div class="guide-card">
+                    <div class="guide-num">Bagian 03 • Evaluasi</div>
+                    <div class="guide-title">Profil &amp; Akademik</div>
+                    <p class="guide-copy">Identitas mahasiswa di Profil; mata kuliah, dosen, status backup, &amp; nilai B+ di Akademik.</p>
+                </div>
+            </div>
+
+            <div class="kpi-strip">
+                <div class="kpi-card">
+                    <div class="kpi-head"><span class="kpi-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg></span></div>
+                    <div class="kpi-val" id="kpiBP">0</div>
+                    <div class="kpi-lbl">Dokumentasi BP</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-head"><span class="kpi-ico amber" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3"/></svg></span></div>
+                    <div class="kpi-val" id="kpiUmum">0</div>
+                    <div class="kpi-lbl">Capaian Umum</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-head"><span class="kpi-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16a6 6 0 0 0 12 0v-5.5"/></svg></span></div>
+                    <div class="kpi-val">USD</div>
+                    <div class="kpi-lbl">Vokasi Elektromedis</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-head"><span class="kpi-ico amber" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l7.1-1.01L12 2z"/></svg></span></div>
+                    <div class="kpi-val">B+</div>
+                    <div class="kpi-lbl">Nilai Evaluasi</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="viewKarya" class="page-view hidden-view">
+        <div class="container">
+            <div class="page-top-bar">
+                <div>
+                    <p class="section-tag">Bukti Capaian</p>
+                    <h1 class="page-heading">
+                        <span class="nav-item-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 11l2-2-2-2M12 13h4"/></svg></span>
+                        Capaian Bahasa Pemrograman
+                    </h1>
+                    <p class="page-sub">Dokumentasi mata kuliah BP, MIT App Inventor, serta tautan video praktek pengenalan alat medis.</p>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button type="button" class="btn btn-accent btn-sm" onclick="bukaModalTambah('latihan')">+ Tambah Bukti</button>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="bukaHalaman('umum')">Capaian Umum →</button>
+                </div>
+            </div>
+            <div class="toolbar-row">
+                <div class="filter-bar" id="bpFilterBar">
+                    <button type="button" class="filter-btn active" data-bp-filter="Semua" onclick="setBpFilter('Semua')">
+                        <svg class="filter-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                        Semua
+                    </button>
+                    <button type="button" class="filter-btn" data-bp-filter="Aplikasi & Kode" onclick="setBpFilter('Aplikasi & Kode')">
+                        <svg class="filter-ico" viewBox="0 0 24 24"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg>
+                        Aplikasi &amp; Kode
+                    </button>
+                    <button type="button" class="filter-btn" data-bp-filter="Video Praktek" onclick="setBpFilter('Video Praktek')">
+                        <svg class="filter-ico" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                        Video Praktek
+                    </button>
+                </div>
+                <input type="search" class="search-input" id="searchBP" placeholder="Cari judul, blok, kode..." oninput="renderGrids()">
+            </div>
+            <div class="grid-3" id="karyaGrid"></div>
+        </div>
+    </section>
+
+    <section id="viewUmum" class="page-view hidden-view">
+        <div class="container">
+            <div class="page-top-bar">
+                <div>
+                    <p class="section-tag">Bukti Capaian</p>
+                    <h1 class="page-heading">
+                        <span class="nav-item-icon amber" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+                        Capaian Umum
+                    </h1>
+                    <p class="page-sub">Dokumentasi projek, skematik, hardware &amp; PCB, serta uji alat di luar mata kuliah inti BP.</p>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button type="button" class="btn btn-accent btn-sm" onclick="bukaModalTambah('umum')">+ Tambah Capaian</button>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="bukaHalaman('karya')">← Capaian BP</button>
+                </div>
+            </div>
+            <div class="toolbar-row">
+                <div class="filter-bar" id="umumFilterBar">
+                    <button type="button" class="filter-btn active" data-umum-filter="Semua" onclick="setUmumFilter('Semua')">
+                        <svg class="filter-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                        Semua
+                    </button>
+                    <button type="button" class="filter-btn" data-umum-filter="Projek" onclick="setUmumFilter('Projek')">
+                        <svg class="filter-ico" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5ZM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                        Projek
+                    </button>
+                    <button type="button" class="filter-btn" data-umum-filter="Skematik" onclick="setUmumFilter('Skematik')">
+                        <svg class="filter-ico" viewBox="0 0 24 24"><path d="M2 12h4l2-6 4 12 2-6h8"/></svg>
+                        Skematik
+                    </button>
+                    <button type="button" class="filter-btn" data-umum-filter="Hardware & PCB" onclick="setUmumFilter('Hardware & PCB')">
+                        <svg class="filter-ico" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3"/></svg>
+                        Hardware &amp; PCB
+                    </button>
+                    <button type="button" class="filter-btn" data-umum-filter="Uji Alat" onclick="setUmumFilter('Uji Alat')">
+                        <svg class="filter-ico" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                        Uji Alat
+                    </button>
+                </div>
+                <input type="search" class="search-input" id="searchUmum" placeholder="Cari projek, PCB, uji..." oninput="renderGrids()">
+            </div>
+            <div class="grid-3" id="umumGrid"></div>
+        </div>
+    </section>
+
+    <section id="viewProfil" class="page-view hidden-view">
+        <div class="container">
+            <div class="page-top-bar">
+                <div>
+                    <p class="section-tag">Identitas</p>
+                    <h1 class="page-heading">
+                        <span class="nav-item-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 14.5-4 16 0"/></svg></span>
+                        Profil Mahasiswa
+                    </h1>
+                    <p class="page-sub">Identitas singkat mahasiswa D3 Teknologi Elektromedis Universitas Sanata Dharma.</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" onclick="bukaAkademik()">Lihat Nilai &amp; Akademik →</button>
+            </div>
+            <div class="profile-banner">
+                <div class="profile-avatar">
+                    <span class="avatar-fallback">JR</span>
+                    <img src="images/profile.jpg" alt="Foto Profil Julius Randyanata" class="avatar-img" onerror="this.style.display='none'">
+                </div>
+                <div>
+                    <h2 style="font-family: 'Fraunces', Georgia, serif; font-size: 1.5rem; margin-bottom: 6px;">Julius Randyanata</h2>
+                    <p style="color: var(--text-body); font-size: 0.92rem;">Mahasiswa Teknologi Elektromedis (D3 Vokasi) Universitas Sanata Dharma yang berfokus pada pemrograman terapan serta dokumentasi perancangan dan uji alat medis.</p>
+                </div>
+            </div>
+            <table class="profile-table">
+                <tr><th>Nama Lengkap</th><td>Julius Randyanata</td></tr>
+                <tr><th>NIM</th><td>261313016</td></tr>
+                <tr><th>Program Studi</th><td>D3 Teknologi Elektromedis — Fakultas Vokasi</td></tr>
+                <tr><th>Universitas</th><td>Universitas Sanata Dharma (USD)</td></tr>
+            </table>
+        </div>
+    </section>
+
+    <section id="viewAkademik" class="page-view hidden-view">
+        <div class="container">
+            <div class="page-top-bar">
+                <div>
+                    <p class="section-tag">Rekap Akademik</p>
+                    <h1 class="page-heading">
+                        <span class="nav-item-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg></span>
+                        Akademik &amp; Evaluasi UAS
+                    </h1>
+                    <p class="page-sub">Ringkasan mata kuliah Bahasa Pemrograman, dosen pengampu, status cadangan JSON, dan hasil evaluasi akhir.</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" onclick="bukaHalaman('profil')">← Profil</button>
+            </div>
+            <table class="profile-table">
+                <tr><th>Mata Kuliah</th><td>Bahasa Pemrograman (UAS)</td></tr>
+                <tr><th>Dosen Pengampu</th><td>Ir. Bernardinus Sri Widodo, M.Eng</td></tr>
+                <tr><th>Program Studi</th><td>D3 Teknologi Elektromedis — Universitas Sanata Dharma</td></tr>
+                <tr><th>Backup JSON Terakhir</th><td id="lastExportInfo">Belum tercatat di browser ini</td></tr>
+            </table>
+            <div class="panel">
+                <div class="eval-summary">
+                    <div>
+                        <p class="section-tag" style="margin-bottom: 6px;">Hasil Evaluasi</p>
+                        <h3 style="font-size: 1.15rem; margin-bottom: 4px;">Nilai Akhir Mata Kuliah</h3>
+                        <p style="color: var(--text-body); font-size: 0.88rem;">Tercatat pada rekap portofolio UAS Bahasa Pemrograman.</p>
+                    </div>
+                    <div class="eval-grade-box">B+</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="viewKontak" class="page-view hidden-view">
+        <div class="container">
+            <div class="page-top-bar">
+                <div>
+                    <p class="section-tag">Komunikasi</p>
+                    <h1 class="page-heading">
+                        <span class="nav-item-icon amber" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+                        Kontak &amp; Arsip
+                    </h1>
+                </div>
+            </div>
+            <div class="panel">
+                <ul class="contact-list">
+                    <li><strong>Nama:</strong> Julius Randyanata (NIM 261313016)</li>
+                    <li><strong>Institusi:</strong> Universitas Sanata Dharma — Yogyakarta</li>
+                    <li><strong>Dosen Pengampu:</strong> Ir. Bernardinus Sri Widodo, M.Eng</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-flex">
+            <span>Portofolio UAS Bahasa Pemrograman • Julius Randyanata (261313016)</span>
+            <span>Universitas Sanata Dharma</span>
+        </div>
+    </footer>
+
+    <div class="modal-bg" id="modalDetail" onclick="if(event.target===this)tutupModal('modalDetail')">
+        <div class="modal-box">
+            <div class="modal-head">
+                <div><span class="pill" id="detailKategori">Kategori</span><h3 id="detailJudul" style="font-size: 1.2rem;">Judul</h3></div>
+                <button type="button" class="modal-x" onclick="tutupModal('modalDetail')">✕</button>
+            </div>
+            <div class="modal-imgs" id="detailImgsWrap">
+                <img id="detailImg1" class="modal-img" alt="Foto bukti 1">
+                <img id="detailImg2" class="modal-img" alt="Foto bukti 2">
+            </div>
+            <p id="detailDeskripsi" style="font-size: 0.9rem; color: var(--text-body);"></p>
+            <div id="detailLinkWrap" style="margin-top: 10px;"></div>
+            <pre class="modal-pre" id="detailKode"></pre>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-outline btn-sm btn-danger-left" id="btnHapusItem">Hapus Item Ini</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btnUnduhKode">Unduh Kode</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btnSalinKode">Salin Kode</button>
+                <button type="button" class="btn btn-accent btn-sm" id="btnEditItem">Edit Item Ini</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-bg" id="modalForm" onclick="if(event.target===this)tutupModal('modalForm')">
+        <div class="modal-box">
+            <div class="modal-head"><h3 id="formTitle" style="font-size: 1.15rem;">Tambah Data</h3><button type="button" class="modal-x" onclick="tutupModal('modalForm')">✕</button></div>
+            <form id="itemForm" onsubmit="simpanItem(event)">
+                <input type="hidden" id="editId"><input type="hidden" id="editTarget">
+                <div class="field"><label for="inputTarget">Bagian Portofolio</label><select class="select" id="inputTarget" onchange="sinkronKategoriTarget()"><option value="latihan">Capaian Bahasa Pemrograman</option><option value="umum">Capaian Umum</option></select></div>
+                <div class="field"><label for="inputKategori">Kategori</label><select class="select" id="inputKategori"></select></div>
+                <div class="field"><label for="inputJudul">Judul</label><input class="input" id="inputJudul" required></div>
+                <div class="field"><label for="inputDeskripsi">Deskripsi</label><textarea class="textarea" id="inputDeskripsi" rows="3" required></textarea></div>
+                <div class="field"><label for="inputUrl">Tautan Eksternal (Opsional)</label><input class="input" id="inputUrl"></div>
+                <div class="field">
+                    <label>Upload Foto Bukti</label>
+                    <div class="upload-box two">
+                        <div class="upload-slot">
+                            <div class="upload-slot-title">Foto 1</div>
+                            <input type="file" accept="image/*" onchange="handleFileUpload(event, 1)">
+                            <input class="input" id="inputFoto1" style="margin-top: 6px;" placeholder="atau path: images/dokumentasi/...">
+                            <img id="previewFoto1" class="upload-preview" alt="Preview Foto 1">
+                            <button type="button" class="btn btn-outline btn-sm" style="margin-top: 6px;" onclick="hapusFotoSlot(1)">Hapus Foto 1</button>
+                        </div>
+                        <div class="upload-slot">
+                            <div class="upload-slot-title">Foto 2</div>
+                            <input type="file" accept="image/*" onchange="handleFileUpload(event, 2)">
+                            <input class="input" id="inputFoto2" style="margin-top: 6px;" placeholder="atau path: images/dokumentasi/...">
+                            <img id="previewFoto2" class="upload-preview" alt="Preview Foto 2">
+                            <button type="button" class="btn btn-outline btn-sm" style="margin-top: 6px;" onclick="hapusFotoSlot(2)">Hapus Foto 2</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="field"><label for="inputKode">Rincian Blok / Kode / Catatan</label><textarea class="textarea mono" id="inputKode" rows="6"></textarea></div>
+                <div class="modal-actions"><button type="button" class="btn btn-outline btn-sm" onclick="tutupModal('modalForm')">Batal</button><button type="submit" class="btn btn-accent btn-sm">Simpan</button></div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-bg" id="modalPin" onclick="if(event.target===this)tutupModal('modalPin')">
+        <div class="modal-box" style="max-width: 380px;">
+            <div class="modal-head"><h3 style="font-size: 1.1rem;">Mode Pemilik</h3><button type="button" class="modal-x" onclick="tutupModal('modalPin')">✕</button></div>
+            <form onsubmit="verifikasiPin(event)">
+                <div class="field"><label for="inputPin">PIN (default: 1234)</label><input class="input" type="password" id="inputPin" required autocomplete="off"></div>
+                <div class="modal-actions"><button type="button" class="btn btn-outline btn-sm" onclick="tutupModal('modalPin')">Batal</button><button type="submit" class="btn btn-accent btn-sm">Masuk</button></div>
+            </form>
+        </div>
+    </div>
+
+    <div id="bpLightboxOverlay" role="dialog" aria-modal="true" aria-label="Preview gambar penuh">
+        <div class="bp-lb-toolbar">
+            <a id="bpLightboxDownload" class="bp-lb-btn" href="#" download="bukti-portofolio.jpg">Download</a>
+            <a id="bpLightboxTab" class="bp-lb-btn" href="#" target="_blank" rel="noopener">Tab Baru</a>
+            <button id="bpLightboxClose" class="bp-lb-btn" type="button">Tutup (Esc)</button>
+        </div>
+        <img id="bpLightboxImg" alt="Preview penuh">
+        <div id="bpLightboxMeta">Klik gambar untuk zoom • Esc untuk tutup</div>
+    </div>
+
+    <script>
+        const STORAGE_KEYS = { latihan: 'bp_latihan_owner_v31', umum: 'bp_umum_owner_v31', exportMeta: 'bp_last_export_v31' };
+        const IDB_NAME = 'bp_portofolio_db_v1';
+        const IDB_STORE = 'snapshots';
+        const OWNER_PIN = '1234';
+        const KATEGORI_BP = ['Aplikasi & Kode', 'Video Praktek'];
+        const KATEGORI_UMUM = ['Projek', 'Skematik', 'Hardware & PCB', 'Uji Alat'];
+        const VALID_VIEWS = ['tentang', 'karya', 'umum', 'profil', 'akademik', 'kontak'];
+
+        const MASCOT_CHIP = `
+            <div class="empty-mascot" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <rect x="6" y="6" width="12" height="12" rx="3"/>
+                    <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>
+                    <circle cx="10" cy="11" r="0.8" fill="currentColor" stroke="none"/>
+                    <circle cx="14" cy="11" r="0.8" fill="currentColor" stroke="none"/>
+                    <path d="M9.5 14c.8 1 4.2 1 5 0"/>
+                </svg>
+            </div>`;
+        const MASCOT_TOOL = `
+            <div class="empty-mascot amber" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <rect x="5" y="7" width="14" height="11" rx="3"/>
+                    <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
+                    <circle cx="9.5" cy="12" r="0.8" fill="currentColor" stroke="none"/>
+                    <circle cx="14.5" cy="12" r="0.8" fill="currentColor" stroke="none"/>
+                    <path d="M10 15h4"/>
+                </svg>
+            </div>`;
+
+        function normalisasiItem(it) {
+            const foto1 = it.foto1 || it.gambar || '';
+            const foto2 = it.foto2 || it.gambar2 || '';
+            const url = it.url || it.link || '';
+            return { ...it, foto1, foto2, url };
+        }
+
+        function openIDB() {
+            return new Promise((resolve, reject) => {
+                if (!('indexedDB' in window)) return reject(new Error('No IDB'));
+                const req = indexedDB.open(IDB_NAME, 1);
+                req.onupgradeneeded = () => {
+                    const db = req.result;
+                    if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+                };
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function saveSnapshotIDB(payload) {
+            try {
+                const db = await openIDB();
+                const tx = db.transaction(IDB_STORE, 'readwrite');
+                tx.objectStore(IDB_STORE).put({ ...payload, savedAt: new Date().toISOString() }, 'latest');
+                await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+                updateStorageBadge('OK');
+            } catch { updateStorageBadge('off'); }
+        }
+
+        async function loadSnapshotIDB() {
+            try {
+                const db = await openIDB();
+                const tx = db.transaction(IDB_STORE, 'readonly');
+                const req = tx.objectStore(IDB_STORE).get('latest');
+                return await new Promise((res, rej) => { req.onsuccess = () => res(req.result || null); req.onerror = () => rej(req.error); });
+            } catch { return null; }
+        }
+
+        function getLocalStorageKB() {
+            try {
+                const a = localStorage.getItem(STORAGE_KEYS.latihan) || '';
+                const b = localStorage.getItem(STORAGE_KEYS.umum) || '';
+                return Math.round(((a.length + b.length) * 2) / 1024);
+            } catch { return 0; }
+        }
+
+        function updateStorageBadge(idbStatus = 'OK') {
+            const el = document.getElementById('storageBadge');
+            if (el) el.textContent = `LS: ${getLocalStorageKB()} KB • IDB: ${idbStatus}`;
+        }
+
+        function refreshExportInfo() {
+            const el = document.getElementById('lastExportInfo');
+            if (!el) return;
+            const raw = localStorage.getItem(STORAGE_KEYS.exportMeta);
+            if (!raw) { el.textContent = 'Belum tercatat di browser ini'; return; }
+            try {
+                const d = new Date(raw);
+                el.textContent = Number.isNaN(d.getTime()) ? raw : d.toLocaleString('id-ID');
+            } catch { el.textContent = raw; }
+        }
+
+        function muatData(key) {
+            try {
+                const raw = localStorage.getItem(key);
+                if (!raw) return [];
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? parsed.map(normalisasiItem) : [];
+            } catch { return []; }
+        }
+
+        let dataLatihan = muatData(STORAGE_KEYS.latihan);
+        let dataUmum = muatData(STORAGE_KEYS.umum);
+        let filterBP = 'Semua', filterUmum = 'Semua', isOwner = false;
+        let brandClickCount = 0, brandClickTimer = null;
+
+        function simpanDataLokal(skipIdb = false) {
+            try {
+                localStorage.setItem(STORAGE_KEYS.latihan, JSON.stringify(dataLatihan));
+                localStorage.setItem(STORAGE_KEYS.umum, JSON.stringify(dataUmum));
+            } catch { alert('localStorage penuh (~5 MB). Klik Unduh JSON untuk cadangan.'); }
+            if (!skipIdb) saveSnapshotIDB({ latihan: dataLatihan, umum: dataUmum });
+            updateStorageBadge(skipIdb ? 'skip' : 'OK');
+        }
+
+        async function initPersistence() {
+            const hasLS = Boolean(localStorage.getItem(STORAGE_KEYS.latihan) || localStorage.getItem(STORAGE_KEYS.umum));
+            const snap = await loadSnapshotIDB();
+            if (!hasLS && snap && Array.isArray(snap.latihan)) {
+                dataLatihan = snap.latihan.map(normalisasiItem);
+                dataUmum = (snap.umum || []).map(normalisasiItem);
+                simpanDataLokal(true);
+                renderGrids();
+            } else {
+                updateStorageBadge(snap ? 'OK' : 'kosong');
+            }
+            refreshExportInfo();
+        }
+
+        async function pulihkanDariIndexedDB() {
+            const snap = await loadSnapshotIDB();
+            if (!snap || !Array.isArray(snap.latihan)) return alert('Belum ada snapshot di IndexedDB.');
+            dataLatihan = snap.latihan.map(normalisasiItem);
+            dataUmum = (snap.umum || []).map(normalisasiItem);
+            simpanDataLokal(true);
+            renderGrids();
+            alert('Dipulihkan dari IndexedDB.');
+        }
+
+        function masukPortofolio(view) { document.getElementById('splashScreen').classList.add('done'); document.body.classList.remove('splash-locked'); bukaHalaman(view || 'tentang'); }
+        function tampilkanSplash() { document.body.classList.add('splash-locked'); document.getElementById('splashScreen').classList.remove('done'); }
+
+        function bukaHalaman(nama, skipHash = false) {
+            const targetView = VALID_VIEWS.includes(nama) ? nama : 'tentang';
+            const views = { tentang: 'viewTentang', karya: 'viewKarya', umum: 'viewUmum', profil: 'viewProfil', akademik: 'viewAkademik', kontak: 'viewKontak' };
+            Object.entries(views).forEach(([k, id]) => {
+                const el = document.getElementById(id);
+                if (el) el.classList.toggle('hidden-view', k !== targetView);
+            });
+            document.querySelectorAll('.nav-menu > a, .nav-drop-btn').forEach(el => el.classList.remove('active-link'));
+            if (targetView === 'tentang') document.getElementById('navTentang')?.classList.add('active-link');
+            if (targetView === 'karya' || targetView === 'umum') document.getElementById('navCapaianBtn')?.classList.add('active-link');
+            if (targetView === 'profil') document.getElementById('navProfil')?.classList.add('active-link');
+            if (targetView === 'akademik') document.getElementById('navAkademik')?.classList.add('active-link');
+            if (targetView === 'kontak') document.getElementById('navKontak')?.classList.add('active-link');
+            document.getElementById('dropCapaian')?.classList.remove('open');
+            if (!skipHash && history.replaceState) history.replaceState(null, '', `#${targetView}`);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function bukaAkademik() { bukaHalaman('akademik'); }
+        function toggleDropdown(e, id) { e.stopPropagation(); document.getElementById(id).classList.toggle('open'); }
+        function toggleMobileDrawer(force) { const d = document.getElementById('mobileDrawer'); d.classList.toggle('open', typeof force === 'boolean' ? force : !d.classList.contains('open')); }
+
+        function setBpFilter(kat) { filterBP = kat; document.querySelectorAll('#bpFilterBar .filter-btn').forEach(b => b.classList.toggle('active', b.dataset.bpFilter === kat)); renderGrids(); }
+        function setUmumFilter(kat) { filterUmum = kat; document.querySelectorAll('#umumFilterBar .filter-btn').forEach(b => b.classList.toggle('active', b.dataset.umumFilter === kat)); renderGrids(); }
+
+        function buatKartu(item, target) {
+            const card = document.createElement('article');
+            card.className = 'card clickable';
+            card.onclick = () => bukaDetail(target, item.id);
+            const fotos = [item.foto1 || item.gambar, item.foto2 || item.gambar2].filter(Boolean);
+            let thumbsHtml = '';
+            if (fotos.length) {
+                thumbsHtml = `<div class="card-thumbs${fotos.length > 1 ? ' two-cols' : ''}">${fotos.map((src, i) => `
+                    <div class="thumb-wrap"><img src="${escapeAttr(src)}" alt="${escapeAttr(item.judul)} - Foto ${i + 1}" class="card-thumb" onerror="this.closest('.thumb-wrap').classList.add('broken')"><div class="thumb-missing">Gambar belum tersedia</div></div>
+                `).join('')}</div>`;
+            }
+            const link = item.url || item.link || '';
+            const linkHtml = link ? `<div class="card-link-row"><a class="btn btn-outline btn-sm" href="${escapeAttr(link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Buka Tautan ↗</a></div>` : '';
+            const codeFirst = (item.kode || '').trim().split('\n')[0];
+            const codeBarHtml = codeFirst ? `<div class="code-bar">${escapeHtml(codeFirst)}</div>` : '';
+            card.innerHTML = `<div>${thumbsHtml}<span class="pill">${escapeHtml(item.kategori || 'Bukti')}</span>${fotos.length ? `<span class="foto-badge">${fotos.length} Foto</span>` : ''}<h3 class="card-title">${escapeHtml(item.judul || '')}</h3><p class="card-text">${escapeHtml(item.deskripsi || '')}</p>${linkHtml}</div>${codeBarHtml}`;
+            return card;
+        }
+
+        function renderGrids() {
+            const karyaGrid = document.getElementById('karyaGrid');
+            const umumGrid = document.getElementById('umumGrid');
+            const qBP = (document.getElementById('searchBP')?.value || '').trim().toLowerCase();
+            const qUmum = (document.getElementById('searchUmum')?.value || '').trim().toLowerCase();
+            const fBP = dataLatihan.filter(i => (filterBP === 'Semua' || i.kategori === filterBP) && (!qBP || `${i.judul || ''} ${i.deskripsi || ''} ${i.kode || ''}`.toLowerCase().includes(qBP)));
+            const fUmum = dataUmum.filter(i => (filterUmum === 'Semua' || i.kategori === filterUmum) && (!qUmum || `${i.judul || ''} ${i.deskripsi || ''} ${i.kode || ''}`.toLowerCase().includes(qUmum)));
+            karyaGrid.innerHTML = fBP.length ? '' : `<div class="empty-box">${MASCOT_CHIP}<div>Belum ada data BP yang cocok.</div><div style="font-size:0.8rem;margin-top:4px;">Klik <strong>Impor JSON</strong> di Mode Pemilik untuk memuat backup lu.</div></div>`;
+            fBP.forEach(it => karyaGrid.appendChild(buatKartu(it, 'latihan')));
+            umumGrid.innerHTML = fUmum.length ? '' : `<div class="empty-box">${MASCOT_TOOL}<div>Belum ada data Umum yang cocok.</div><div style="font-size:0.8rem;margin-top:4px;">Coba ganti filter atau kata kunci pencarian.</div></div>`;
+            fUmum.forEach(it => umumGrid.appendChild(buatKartu(it, 'umum')));
+            document.getElementById('kpiBP').textContent = String(dataLatihan.length);
+            document.getElementById('kpiUmum').textContent = String(dataUmum.length);
+        }
+
+        function unduhBlob(content, filename, mime = 'application/octet-stream') {
+            const blob = content instanceof Blob ? content : new Blob([content], { type: mime });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = filename;
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        function unduhBackupJson() {
+            const now = new Date().toISOString();
+            try { localStorage.setItem(STORAGE_KEYS.exportMeta, now); } catch {}
+            refreshExportInfo();
+            unduhBlob(JSON.stringify({ nim: '261313016', nama: 'Julius Randyanata', exportedAt: now, latihan: dataLatihan, umum: dataUmum }, null, 2), 'portofolio-uas-261313016.json', 'application/json');
+        }
+
+        function imporBackupJson(file) {
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = JSON.parse(String(reader.result || '{}'));
+                    const rawL = Array.isArray(parsed.latihan) ? parsed.latihan : (Array.isArray(parsed) ? parsed : null);
+                    if (!rawL) return alert('Format JSON tidak sesuai.');
+                    dataLatihan = rawL.map(normalisasiItem);
+                    dataUmum = (Array.isArray(parsed.umum) ? parsed.umum : []).map(normalisasiItem);
+                    simpanDataLokal(); renderGrids();
+                    alert(`Berhasil diimpor: BP ${dataLatihan.length}, Umum ${dataUmum.length}.`);
+                } catch { alert('File JSON tidak valid.'); }
+            };
+            reader.readAsText(file);
+        }
+
+        function bukaDetail(target, id) {
+            const list = target === 'latihan' ? dataLatihan : dataUmum;
+            const item = list.find(x => String(x.id) === String(id));
+            if (!item) return;
+            document.getElementById('detailKategori').textContent = item.kategori || 'Bukti';
+            document.getElementById('detailJudul').textContent = item.judul || '';
+            document.getElementById('detailDeskripsi').textContent = item.deskripsi || '';
+            document.getElementById('detailKode').textContent = item.kode || '';
+            const link = item.url || item.link || '';
+            document.getElementById('detailLinkWrap').innerHTML = link ? `<a class="btn btn-outline btn-sm" href="${escapeAttr(link)}" target="_blank" rel="noopener">Buka Tautan Eksternal ↗</a>` : '';
+            const img1 = document.getElementById('detailImg1'), img2 = document.getElementById('detailImg2'), wrap = document.getElementById('detailImgsWrap');
+            img1.classList.remove('show'); img2.classList.remove('show');
+            let shown = 0;
+            const f1 = item.foto1 || item.gambar || '', f2 = item.foto2 || item.gambar2 || '';
+            if (f1) { img1.src = f1; img1.alt = `${item.judul} - Foto 1`; img1.classList.add('show'); shown++; }
+            if (f2) { img2.src = f2; img2.alt = `${item.judul} - Foto 2`; img2.classList.add('show'); shown++; }
+            wrap.classList.toggle('two-cols', shown > 1);
+            document.getElementById('btnUnduhKode').onclick = () => unduhBlob(item.kode || '', 'kode-bukti.txt', 'text/plain;charset=utf-8');
+            document.getElementById('btnSalinKode').onclick = () => navigator.clipboard?.writeText(item.kode || '').catch(() => {});
+            document.getElementById('btnEditItem').onclick = () => { tutupModal('modalDetail'); bukaModalEdit(target, item.id); };
+            document.getElementById('btnHapusItem').onclick = () => {
+                if (!isOwner) return document.getElementById('modalPin').classList.add('open');
+                if (!confirm('Hapus item ini?')) return;
+                if (target === 'latihan') dataLatihan = dataLatihan.filter(x => String(x.id) !== String(id));
+                else dataUmum = dataUmum.filter(x => String(x.id) !== String(id));
+                simpanDataLokal(); renderGrids(); tutupModal('modalDetail');
+            };
+            document.getElementById('modalDetail').classList.add('open');
+        }
+
+        function sinkronKategoriTarget(selected) {
+            const target = document.getElementById('inputTarget').value;
+            const sel = document.getElementById('inputKategori');
+            const opts = target === 'latihan' ? KATEGORI_BP : KATEGORI_UMUM;
+            sel.innerHTML = opts.map(o => `<option value="${escapeAttr(o)}">${escapeHtml(o)}</option>`).join('');
+            if (selected && opts.includes(selected)) sel.value = selected;
+        }
+
+        function bukaModalTambah(target) {
+            if (!isOwner) return document.getElementById('modalPin').classList.add('open');
+            document.getElementById('formTitle').textContent = 'Tambah Data';
+            document.getElementById('editId').value = ''; document.getElementById('editTarget').value = target;
+            document.getElementById('inputTarget').value = target; sinkronKategoriTarget();
+            document.getElementById('inputJudul').value = ''; document.getElementById('inputDeskripsi').value = ''; document.getElementById('inputUrl').value = '';
+            setFotoSlot(1, ''); setFotoSlot(2, ''); document.getElementById('inputKode').value = '';
+            document.getElementById('modalForm').classList.add('open');
+        }
+
+        function bukaModalEdit(target, id) {
+            if (!isOwner) return document.getElementById('modalPin').classList.add('open');
+            const item = (target === 'latihan' ? dataLatihan : dataUmum).find(x => String(x.id) === String(id));
+            if (!item) return;
+            document.getElementById('formTitle').textContent = 'Edit Data';
+            document.getElementById('editId').value = item.id; document.getElementById('editTarget').value = target;
+            document.getElementById('inputTarget').value = target; sinkronKategoriTarget(item.kategori);
+            document.getElementById('inputJudul').value = item.judul || ''; document.getElementById('inputDeskripsi').value = item.deskripsi || '';
+            document.getElementById('inputUrl').value = item.url || item.link || '';
+            setFotoSlot(1, item.foto1 || item.gambar || ''); setFotoSlot(2, item.foto2 || item.gambar2 || '');
+            document.getElementById('inputKode').value = item.kode || '';
+            document.getElementById('modalForm').classList.add('open');
+        }
+
+        function setFotoSlot(slot, val) {
+            const input = document.getElementById(`inputFoto${slot}`), prev = document.getElementById(`previewFoto${slot}`);
+            input.value = val || '';
+            if (val) { prev.src = val; prev.classList.add('show'); } else { prev.removeAttribute('src'); prev.classList.remove('show'); }
+        }
+        function hapusFotoSlot(slot) { setFotoSlot(slot, ''); }
+
+        function handleFileUpload(e, slot) {
+            const file = e.target.files?.[0]; if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                const img = new Image();
+                img.onload = () => {
+                    const maxW = 960, scale = img.width > maxW ? maxW / img.width : 1;
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.round(img.width * scale); canvas.height = Math.round(img.height * scale);
+                    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                    setFotoSlot(slot, canvas.toDataURL('image/jpeg', 0.74));
+                };
+                img.src = String(reader.result || '');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function simpanItem(e) {
+            e.preventDefault();
+            const id = document.getElementById('editId').value || `item-${Date.now()}`;
+            const oldTarget = document.getElementById('editTarget').value;
+            const newTarget = document.getElementById('inputTarget').value;
+            const f1 = document.getElementById('inputFoto1').value.trim();
+            const f2 = document.getElementById('inputFoto2').value.trim();
+            const url = document.getElementById('inputUrl').value.trim();
+            const payload = { id, kategori: document.getElementById('inputKategori').value, judul: document.getElementById('inputJudul').value.trim(), deskripsi: document.getElementById('inputDeskripsi').value.trim(), url, link: url, foto1: f1, foto2: f2, gambar: f1, gambar2: f2, kode: document.getElementById('inputKode').value };
+            if (oldTarget) { dataLatihan = dataLatihan.filter(x => String(x.id) !== String(id)); dataUmum = dataUmum.filter(x => String(x.id) !== String(id)); }
+            if (newTarget === 'latihan') dataLatihan.unshift(payload); else dataUmum.unshift(payload);
+            simpanDataLokal(); renderGrids(); tutupModal('modalForm');
+        }
+
+        function verifikasiPin(e) {
+            e.preventDefault();
+            if (document.getElementById('inputPin').value === OWNER_PIN) { document.getElementById('inputPin').value = ''; tutupModal('modalPin'); toggleOwnerMode(true); }
+            else alert('PIN salah.');
+        }
+        function toggleOwnerMode(active) { isOwner = active; document.body.classList.toggle('owner-mode', active); }
+        function salinKodeData() { navigator.clipboard?.writeText(JSON.stringify({ latihan: dataLatihan, umum: dataUmum }, null, 2)).catch(() => {}); alert('JSON disalin.'); }
+        function resetDataLokal() { unduhBackupJson(); alert('Backup JSON sudah diunduh. Reset total dinonaktifkan agar foto tidak hilang.'); }
+        function tutupModal(id) { document.getElementById(id).classList.remove('open'); }
+        function escapeHtml(str) { return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
+        function escapeAttr(str) { return String(str || '').replace(/"/g, '&quot;'); }
+
+        document.addEventListener('click', (e) => { if (!e.target.closest('#dropCapaian')) document.getElementById('dropCapaian').classList.remove('open'); });
+        document.getElementById('brandTrigger').addEventListener('click', () => {
+            brandClickCount++; clearTimeout(brandClickTimer);
+            if (brandClickCount >= 3) { brandClickCount = 0; if (!isOwner) document.getElementById('modalPin').classList.add('open'); }
+            else brandClickTimer = setTimeout(() => { brandClickCount = 0; }, 550);
+        });
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'e') { e.preventDefault(); if (!isOwner) document.getElementById('modalPin').classList.add('open'); }
+            if (e.key === 'Escape') {
+                ['modalDetail', 'modalForm', 'modalPin'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el && el.classList.contains('open')) el.classList.remove('open');
+                });
+            }
+        });
+
+        window.addEventListener('hashchange', () => {
+            const h = (location.hash || '').replace(/^#/, '');
+            if (VALID_VIEWS.includes(h)) {
+                document.getElementById('splashScreen').classList.add('done');
+                document.body.classList.remove('splash-locked');
+                bukaHalaman(h, true);
+            }
+        });
+
+        (function(){
+            const overlay = document.getElementById('bpLightboxOverlay'), imgEl = document.getElementById('bpLightboxImg');
+            const tabLink = document.getElementById('bpLightboxTab'), dlLink = document.getElementById('bpLightboxDownload');
+            const closeBtn = document.getElementById('bpLightboxClose'), metaEl = document.getElementById('bpLightboxMeta');
+            if (!overlay || !imgEl || !tabLink || !dlLink || !closeBtn) return;
+
+            function guessFilename(src, alt) {
+                const slug = (alt || 'bukti-portofolio').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') || 'bukti-portofolio';
+                if (src.startsWith('data:image/png')) return `${slug}.png`;
+                if (src.startsWith('data:image/webp')) return `${slug}.webp`;
+                if (src.startsWith('data:image/jpeg')) return `${slug}.jpg`;
+                const clean = src.split('?')[0].split('/').pop();
+                return clean && /\.(png|jpe?g|webp|gif)$/i.test(clean) ? clean : `${slug}.jpg`;
+            }
+
+            function openLightbox(src, alt) {
+                imgEl.classList.remove('zoomed'); imgEl.src = src; imgEl.alt = alt || 'Preview penuh';
+                const isData = src.startsWith('data:');
+                tabLink.href = isData ? '#' : src; tabLink.setAttribute('aria-disabled', isData ? 'true' : 'false');
+                dlLink.href = src; dlLink.download = guessFilename(src, alt);
+                if (metaEl) metaEl.textContent = `${alt || 'Bukti'} • ${isData ? 'Base64 tertanam' : 'File lokal'} • Klik gambar untuk zoom`;
+                overlay.classList.add('open');
+            }
+
+            function closeLightbox() { overlay.classList.remove('open'); imgEl.classList.remove('zoomed'); imgEl.removeAttribute('src'); }
+
+            document.addEventListener('click', (e) => {
+                const img = e.target.closest('img');
+                if (img && img !== imgEl && !img.closest('#bpLightboxOverlay') && !img.classList.contains('avatar-img') && (img.currentSrc || img.src)) {
+                    e.preventDefault(); e.stopPropagation(); openLightbox(img.currentSrc || img.src, img.alt); return;
+                }
+                if (e.target === overlay) closeLightbox();
+            }, true);
+            imgEl.addEventListener('click', (e) => { e.stopPropagation(); imgEl.classList.toggle('zoomed'); });
+            imgEl.addEventListener('load', () => {
+                if (!metaEl || !imgEl.naturalWidth) return;
+                const isData = (imgEl.src || '').startsWith('data:');
+                metaEl.textContent = `${imgEl.alt || 'Bukti'} • ${imgEl.naturalWidth}×${imgEl.naturalHeight}px • ${isData ? 'Base64 tertanam' : 'File lokal'}`;
+            });
+            closeBtn.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && overlay.classList.contains('open')) closeLightbox(); });
+        })();
+
+        renderGrids();
+        initPersistence();
+        const initialHash = (location.hash || '').replace(/^#/, '');
+        if (VALID_VIEWS.includes(initialHash)) {
+            document.getElementById('splashScreen').classList.add('done');
+            document.body.classList.remove('splash-locked');
+            bukaHalaman(initialHash, true);
+        }
+    </script>
+</body>
+</html>
