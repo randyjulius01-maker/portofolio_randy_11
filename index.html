@@ -1283,19 +1283,6 @@
             bukaHalaman(initialHash, true);
         }
     </script>
-    <script>
-(async () => {
-  if (localStorage.getItem('bp_projek_owner_v2')) return;
-  try {
-    const res = await fetch('./backup-asli.json', { cache: 'no-store' });
-    if (!res.ok) return;
-    const data = await res.json();
-    Object.entries(data).forEach(([k, v]) => {
-      localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v));
-    });
-    location.reload();
-  } catch (e) {}
-})();
-</script>
+    <script src="./js/seed-backup.js"></script>
 </body>
 </html>
